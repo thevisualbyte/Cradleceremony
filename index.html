@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cradle Ceremony Invitation</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #1e3a8a;
@@ -131,7 +131,7 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
       width: 100%;
       text-align: center;
-      padding: 40px 30px;
+      padding: 40px 25px;
       border: 2px solid #bae6fd;
       position: absolute;
       opacity: 0;
@@ -173,56 +173,92 @@
 
     /* Card Details */
     .subtitle {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h1 {
       font-family: 'Cinzel', serif;
       color: var(--primary);
-      font-size: 2.2rem;
-      margin-bottom: 15px;
+      font-size: 2.1rem;
+      margin-bottom: 12px;
+    }
+
+    .cradle-illustration {
+      width: 130px;
+      height: auto;
+      margin: 10px auto 15px auto;
+      display: block;
+      filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.1));
     }
 
     .baby-name {
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       color: var(--accent);
       font-weight: 600;
-      margin: 15px 0;
+      margin: 10px 0;
       font-family: 'Cinzel', serif;
     }
 
     p {
       line-height: 1.6;
       color: #4b5563;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
       font-size: 0.95rem;
+    }
+
+    .hosts-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 15px 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    .hosts-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .parents-names {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .grandparents-text {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-top: 2px;
     }
 
     .details-box {
       background: #f0f9ff;
       border: 1px dashed var(--accent);
       border-radius: 16px;
-      padding: 20px;
-      margin: 25px 0;
+      padding: 18px;
+      margin: 20px 0;
       text-align: left;
     }
 
     .detail-item {
       display: flex;
       align-items: center;
-      margin-bottom: 12px;
-      font-size: 0.95rem;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
     }
 
     .detail-item:last-child { margin-bottom: 0; }
 
     .icon {
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       margin-right: 12px;
       width: 25px;
       text-align: center;
@@ -232,9 +268,9 @@
     .countdown {
       display: flex;
       justify-content: space-around;
-      margin: 20px 0;
+      margin: 15px 0;
       background: #eff6ff;
-      padding: 15px;
+      padding: 12px;
       border-radius: 12px;
     }
 
@@ -242,12 +278,12 @@
 
     .time-number {
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       color: var(--primary);
     }
 
     .time-label {
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       text-transform: uppercase;
       color: #6b7280;
     }
@@ -256,12 +292,12 @@
     .btn-container {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-top: 25px;
+      gap: 10px;
+      margin-top: 20px;
     }
 
     .btn {
-      padding: 14px 24px;
+      padding: 13px 20px;
       border-radius: 50px;
       border: none;
       font-weight: 600;
@@ -296,35 +332,6 @@
       background: #f8fafc;
       transform: translateY(-2px);
     }
-
-    /* Modal */
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0,0,0,0.6);
-      justify-content: center;
-      align-items: center;
-      z-index: 100;
-      padding: 20px;
-    }
-
-    .modal-content {
-      background: white;
-      padding: 30px;
-      border-radius: 20px;
-      max-width: 400px;
-      width: 100%;
-      text-align: center;
-    }
-
-    .modal input, .modal select {
-      width: 100%;
-      padding: 10px;
-      margin: 10px 0;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-    }
   </style>
 </head>
 <body>
@@ -345,10 +352,27 @@
     <div class="card">
       <div class="subtitle">✨ You're Invited ✨</div>
       <h1>Cradle Ceremony</h1>
-      
-      <p>With joyful hearts, we invite you to join us in showering blessings on our little prince during his Cradle & Naming Ceremony.</p>
+
+      <!-- Cradle Vector Illustration -->
+      <svg class="cradle-illustration" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 60C20 68 33 72 50 72C67 72 80 68 80 60" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+        <path d="M15 35C15 50 30 58 50 58C70 58 85 50 85 35V30H15V35Z" fill="#bae6fd" stroke="#3b82f6" stroke-width="2"/>
+        <path d="M15 30C15 25 25 20 35 20C45 20 50 25 50 30" fill="#e0f2fe" stroke="#3b82f6" stroke-width="2"/>
+        <circle cx="32" cy="22" r="5" fill="#fde047"/>
+        <path d="M50 58L50 68M25 55L20 64M75 55L80 64" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M50 10V20M50 10L42 16M50 10L58 16" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <p>With joyful hearts, we warmly invite you to join us in showering blessings on our little prince during his Cradle & Naming Ceremony.</p>
 
       <div class="baby-name">Baby Boy</div>
+
+      <!-- Hosts Section -->
+      <div class="hosts-box">
+        <div class="hosts-title">Invited By</div>
+        <div class="parents-names">Mandapati Sai Prasanth Varma & Saisree</div>
+        <div class="grandparents-text">along with Grandparents</div>
+      </div>
 
       <!-- Countdown Timer -->
       <div class="countdown">
@@ -374,44 +398,25 @@
       <div class="details-box">
         <div class="detail-item">
           <span class="icon">📅</span>
-          <span><strong>Date:</strong> Sunday, August 23, 2026</span>
+          <span><strong>Date:</strong> Thursday, August 6, 2026</span>
         </div>
         <div class="detail-item">
           <span class="icon">⏰</span>
-          <span><strong>Time:</strong> 10:30 AM onwards</span>
+          <span><strong>Time:</strong> 10:48 AM</span>
         </div>
         <div class="detail-item">
           <span class="icon">📍</span>
-          <span><strong>Venue:</strong> Grand Palace Hall, Jubilee Hills, Hyderabad</span>
+          <span><strong>Venue:</strong> RV Nirmaan's Brindavanam</span>
         </div>
       </div>
 
       <!-- Interactive Buttons -->
       <div class="btn-container">
         <button class="btn btn-primary" onclick="triggerConfetti()">🎉 Celebrate & Bless</button>
-        <button class="btn btn-secondary" onclick="openRSVP()">✉️ RSVP Now</button>
-        <a class="btn btn-secondary" href="https://maps.google.com" target="_blank">📍 Get Directions</a>
+        <a class="btn btn-secondary" href="https://maps.app.goo.gl/3j9YvDPwKkZ6gV18A" target="_blank">📍 Get Directions</a>
       </div>
     </div>
 
-  </div>
-
-  <!-- RSVP Modal -->
-  <div class="modal" id="rsvpModal">
-    <div class="modal-content">
-      <h3 style="margin-bottom: 15px; color: var(--primary);">Confirm Your Presence</h3>
-      <form id="rsvpForm" onsubmit="submitRSVP(event)">
-        <input type="text" placeholder="Your Name" required>
-        <select required>
-          <option value="">Will you attend?</option>
-          <option value="yes">Joyfully Accept (Attending)</option>
-          <option value="no">Regretfully Decline</option>
-        </select>
-        <input type="number" placeholder="Number of Guests" min="1" max="10">
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Submit</button>
-        <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="closeRSVP()">Close</button>
-      </form>
-    </div>
   </div>
 
   <script>
@@ -420,7 +425,7 @@
       const wrapper = document.getElementById('invitationWrapper');
       if (!wrapper.classList.contains('open')) {
         wrapper.classList.add('open');
-        setTimeout(triggerConfetti, 600); // Trigger confetti when card opens
+        setTimeout(triggerConfetti, 600);
       }
     }
 
@@ -433,19 +438,8 @@
       });
     }
 
-    // Modal controls
-    function openRSVP() { document.getElementById('rsvpModal').style.display = 'flex'; }
-    function closeRSVP() { document.getElementById('rsvpModal').style.display = 'none'; }
-    
-    function submitRSVP(e) {
-      e.preventDefault();
-      alert("Thank you for your response!");
-      closeRSVP();
-      triggerConfetti();
-    }
-
-    // Countdown Logic (Target Event Date)
-    const eventDate = new Date(2026, 7, 23, 10, 30, 0).getTime();
+    // Countdown Logic (Target: Aug 6, 2026, 10:48 AM)
+    const eventDate = new Date(2026, 7, 6, 10, 48, 0).getTime();
 
     const countdown = setInterval(() => {
       const now = new Date().getTime();

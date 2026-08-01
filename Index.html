@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cradle Ceremony Invitation</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #3b82f6;
+      --gold: #d97706;
+      --envelope-bg: #e2e8f0;
+      --flap-bg: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Container for Envelope & Invitation */
+    .wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Envelope Styles */
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background: var(--envelope-bg);
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.6s ease-in-out;
+      z-index: 10;
+    }
+
+    /* Top Flap */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 250px solid transparent;
+      border-right: 250px solid transparent;
+      border-top: 190px solid var(--flap-bg);
+      transform-origin: top;
+      transition: transform 0.6s ease-in-out;
+      z-index: 12;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle, #f59e0b 0%, #b45309 100%);
+      border-radius: 50%;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      z-index: 13;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 3px solid #d97706;
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.5);
+    }
+
+    .seal-text {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .seal-icon {
+      font-size: 1.4rem;
+    }
+
+    .click-hint {
+      position: absolute;
+      bottom: 30px;
+      color: #64748b;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      animation: pulse 1.5s infinite;
+      z-index: 11;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* Main Invitation Card */
+    .card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      text-align: center;
+      padding: 40px 30px;
+      border: 2px solid #bae6fd;
+      position: absolute;
+      opacity: 0;
+      transform: translateY(50px) scale(0.9);
+      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Open State Animations */
+    .wrapper.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wrapper.open .wax-seal {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    .wrapper.open .click-hint {
+      opacity: 0;
+    }
+
+    .wrapper.open .envelope {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.8);
+    }
+
+    .wrapper.open .card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      position: relative;
+      z-index: 20;
+    }
+
+    /* Card Details */
+    .subtitle {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      color: var(--primary);
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    .baby-name {
+      font-size: 1.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 15px 0;
+      font-family: 'Cinzel', serif;
+    }
+
+    p {
+      line-height: 1.6;
+      color: #4b5563;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .details-box {
+      background: #f0f9ff;
+      border: 1px dashed var(--accent);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 25px 0;
+      text-align: left;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    .detail-item:last-child { margin-bottom: 0; }
+
+    .icon {
+      font-size: 1.3rem;
+      margin-right: 12px;
+      width: 25px;
+      text-align: center;
+    }
+
+    /* Countdown Timer */
+    .countdown {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+      background: #eff6ff;
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    .time-block { text-align: center; }
+
+    .time-number {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #6b7280;
+    }
+
+    /* Buttons */
+    .btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      padding: 14px 24px;
+      border-radius: 50px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      transform: translateY(-2px);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal input, .modal select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper" id="invitationWrapper">
+    
+    <!-- Interactive Envelope Cover -->
+    <div class="envelope" onclick="openEnvelope()">
+      <div class="flap"></div>
+      <div class="wax-seal">
+        <span class="seal-icon">👶</span>
+        <span class="seal-text">OPEN</span>
+      </div>
+      <div class="click-hint">TAP WAX SEAL TO OPEN</div>
+    </div>
+
+    <!-- Main Card Content -->
+    <div class="card">
+      <div class="subtitle">✨ You're Invited ✨</div>
+      <h1>Cradle Ceremony</h1>
+      
+      <p>With joyful hearts, we invite you to join us in showering blessings on our little prince during his Cradle & Naming Ceremony.</p>
+
+      <div class="baby-name">Baby Boy</div>
+
+      <!-- Countdown Timer -->
+      <div class="countdown">
+        <div class="time-block">
+          <div id="days" class="time-number">00</div>
+          <div class="time-label">Days</div>
+        </div>
+        <div class="time-block">
+          <div id="hours" class="time-number">00</div>
+          <div class="time-label">Hours</div>
+        </div>
+        <div class="time-block">
+          <div id="minutes" class="time-number">00</div>
+          <div class="time-label">Mins</div>
+        </div>
+        <div class="time-block">
+          <div id="seconds" class="time-number">00</div>
+          <div class="time-label">Secs</div>
+        </div>
+      </div>
+
+      <!-- Event Details -->
+      <div class="details-box">
+        <div class="detail-item">
+          <span class="icon">📅</span>
+          <span><strong>Date:</strong> Sunday, August 23, 2026</span>
+        </div>
+        <div class="detail-item">
+          <span class="icon">⏰</span>
+          <span><strong>Time:</strong> 10:30 AM onwards</span>
+        </div>
+        <div class="detail-item">
+          <span class="icon">📍</span>
+          <span><strong>Venue:</strong> Grand Palace Hall, Jubilee Hills, Hyderabad</span>
+        </div>
+      </div>
+
+      <!-- Interactive Buttons -->
+      <div class="btn-container">
+        <button class="btn btn-primary" onclick="triggerConfetti()">🎉 Celebrate & Bless</button>
+        <button class="btn btn-secondary" onclick="openRSVP()">✉️ RSVP Now</button>
+        <a class="btn btn-secondary" href="https://maps.google.com" target="_blank">📍 Get Directions</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RSVP Modal -->
+  <div class="modal" id="rsvpModal">
+    <div class="modal-content">
+      <h3 style="margin-bottom: 15px; color: var(--primary);">Confirm Your Presence</h3>
+      <form id="rsvpForm" onsubmit="submitRSVP(event)">
+        <input type="text" placeholder="Your Name" required>
+        <select required>
+          <option value="">Will you attend?</option>
+          <option value="yes">Joyfully Accept (Attending)</option>
+          <option value="no">Regretfully Decline</option>
+        </select>
+        <input type="number" placeholder="Number of Guests" min="1" max="10">
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Submit</button>
+        <button type="button" class="btn btn-secondary" style="width: 100%; margin-top: 8px;" onclick="closeRSVP()">Close</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Open Envelope Function
+    function openEnvelope() {
+      const wrapper = document.getElementById('invitationWrapper');
+      if (!wrapper.classList.contains('open')) {
+        wrapper.classList.add('open');
+        setTimeout(triggerConfetti, 600); // Trigger confetti when card opens
+      }
+    }
+
+    // Confetti Animation Trigger
+    function triggerConfetti() {
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+
+    // Modal controls
+    function openRSVP() { document.getElementById('rsvpModal').style.display = 'flex'; }
+    function closeRSVP() { document.getElementById('rsvpModal').style.display = 'none'; }
+    
+    function submitRSVP(e) {
+      e.preventDefault();
+      alert("Thank you for your response!");
+      closeRSVP();
+      triggerConfetti();
+    }
+
+    // Countdown Logic (Target Event Date)
+    const eventDate = new Date(2026, 7, 23, 10, 30, 0).getTime();
+
+    const countdown = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      if (distance < 0) {
+        clearInterval(countdown);
+        document.querySelector('.countdown').innerHTML = "<b>The celebration has begun! 🎉</b>";
+        return;
+      }
+
+      document.getElementById('days').innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById('minutes').innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById('seconds').innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+    }, 1000);
+  </script>
+</body>
+</html>

@@ -25,25 +25,26 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 16px;
       overflow-x: hidden;
     }
 
-    /* Container for Envelope & Invitation */
+    /* Outer Container for Perfect Centering */
     .wrapper {
       position: relative;
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
+      margin: 0 auto;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    /* Envelope Styles */
+    /* Responsive Envelope */
     .envelope {
       position: relative;
       width: 100%;
-      height: 380px;
+      height: 340px;
       background: var(--envelope-bg);
       border-radius: 16px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
@@ -53,18 +54,18 @@
       align-items: center;
       transition: all 0.6s ease-in-out;
       z-index: 10;
+      overflow: hidden;
     }
 
-    /* Top Flap */
+    /* Flexible Triangle Flap using Clip-path for Perfect Mobile Scaling */
     .flap {
       position: absolute;
       top: 0;
       left: 0;
-      width: 0;
-      height: 0;
-      border-left: 250px solid transparent;
-      border-right: 250px solid transparent;
-      border-top: 190px solid var(--flap-bg);
+      width: 100%;
+      height: 180px;
+      background: var(--flap-bg);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top;
       transition: transform 0.6s ease-in-out;
       z-index: 12;
@@ -76,8 +77,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 80px;
-      height: 80px;
+      width: 76px;
+      height: 76px;
       background: radial-gradient(circle, #f59e0b 0%, #b45309 100%);
       border-radius: 50%;
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.4);
@@ -105,18 +106,20 @@
     }
 
     .seal-icon {
-      font-size: 1.4rem;
+      font-size: 1.3rem;
     }
 
     .click-hint {
       position: absolute;
-      bottom: 30px;
+      bottom: 25px;
       color: #64748b;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 1px;
       animation: pulse 1.5s infinite;
       z-index: 11;
+      text-align: center;
+      width: 100%;
     }
 
     @keyframes pulse {
@@ -131,11 +134,11 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
       width: 100%;
       text-align: center;
-      padding: 40px 25px;
+      padding: 30px 20px;
       border: 2px solid #bae6fd;
       position: absolute;
       opacity: 0;
-      transform: translateY(50px) scale(0.9);
+      transform: translateY(30px) scale(0.95);
       transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       pointer-events: none;
       z-index: 5;
@@ -158,9 +161,7 @@
     }
 
     .wrapper.open .envelope {
-      opacity: 0;
-      pointer-events: none;
-      transform: scale(0.8);
+      display: none;
     }
 
     .wrapper.open .card {
@@ -173,54 +174,54 @@
 
     /* Card Details */
     .subtitle {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     h1 {
       font-family: 'Cinzel', serif;
       color: var(--primary);
-      font-size: 2.1rem;
-      margin-bottom: 12px;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
     }
 
     .cradle-illustration {
-      width: 130px;
+      width: 110px;
       height: auto;
-      margin: 10px auto 15px auto;
+      margin: 8px auto 12px auto;
       display: block;
       filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.1));
     }
 
     .baby-name {
-      font-size: 1.6rem;
+      font-size: 1.5rem;
       color: var(--accent);
       font-weight: 600;
-      margin: 10px 0;
+      margin: 8px 0;
       font-family: 'Cinzel', serif;
     }
 
     p {
-      line-height: 1.6;
+      line-height: 1.5;
       color: #4b5563;
-      margin-bottom: 15px;
-      font-size: 0.95rem;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
     }
 
     .hosts-box {
       background: #f8fafc;
       border-radius: 12px;
-      padding: 12px;
-      margin: 15px 0;
+      padding: 10px;
+      margin: 12px 0;
       border: 1px solid #e2e8f0;
     }
 
     .hosts-title {
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: #64748b;
@@ -230,11 +231,11 @@
     .parents-names {
       color: var(--primary);
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
 
     .grandparents-text {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #475569;
       margin-top: 2px;
     }
@@ -243,24 +244,24 @@
       background: #f0f9ff;
       border: 1px dashed var(--accent);
       border-radius: 16px;
-      padding: 18px;
-      margin: 20px 0;
+      padding: 14px;
+      margin: 16px 0;
       text-align: left;
     }
 
     .detail-item {
       display: flex;
       align-items: center;
-      margin-bottom: 10px;
-      font-size: 0.92rem;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
     }
 
     .detail-item:last-child { margin-bottom: 0; }
 
     .icon {
-      font-size: 1.2rem;
-      margin-right: 12px;
-      width: 25px;
+      font-size: 1.1rem;
+      margin-right: 10px;
+      width: 22px;
       text-align: center;
     }
 
@@ -268,9 +269,9 @@
     .countdown {
       display: flex;
       justify-content: space-around;
-      margin: 15px 0;
+      margin: 12px 0;
       background: #eff6ff;
-      padding: 12px;
+      padding: 10px;
       border-radius: 12px;
     }
 
@@ -278,12 +279,12 @@
 
     .time-number {
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1rem;
       color: var(--primary);
     }
 
     .time-label {
-      font-size: 0.65rem;
+      font-size: 0.6rem;
       text-transform: uppercase;
       color: #6b7280;
     }
@@ -293,15 +294,15 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .btn {
-      padding: 13px 20px;
+      padding: 12px 18px;
       border-radius: 50px;
       border: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: all 0.3s ease;
       text-decoration: none;
@@ -425,7 +426,7 @@
       const wrapper = document.getElementById('invitationWrapper');
       if (!wrapper.classList.contains('open')) {
         wrapper.classList.add('open');
-        setTimeout(triggerConfetti, 600);
+        setTimeout(triggerConfetti, 500);
       }
     }
 
